@@ -364,12 +364,12 @@ const GMAPS_KEY = "";
   let watchId = null, lastPush = 0;
   function liveTick() {
     const want = !!(U && ME_ID && role === "t" && PF && PF.t && PF.t.live);
-    if (!want && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; SB.from("trade_listings").update({live_location: false}).eq("owner_id", ME_ID).then(() => {}, () => {}); return; }
+    if (!want && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; SB.from("trade_listings").update({live_location: false}).eq("owner_id", ME_ID).then(r => { if (r.error) console.log("LOCATION ERROR:", r.error.message); }); return; }
     if (want && watchId == null && navigator.geolocation) {
       watchId = navigator.geolocation.watchPosition(p => {
         const now = Date.now(); if (now - lastPush < 60000) return; lastPush = now;
         const la = +p.coords.latitude.toFixed(5), ln = +p.coords.longitude.toFixed(5); PF.t.lat = la; PF.t.lng = ln;
-        SB.from("trade_listings").update({lat: la, lng: ln, live_location: true, live_updated_at: new Date().toISOString()}).eq("owner_id", ME_ID).then(() => {}, () => {});
+        SB.from("trade_listings").update({lat: la, lng: ln, live_location: true, live_updated_at: new Date().toISOString()}).eq("owner_id", ME_ID).then(r => { if (r.error) console.log("LOCATION ERROR:", r.error.message); });
       }, () => {}, {enableHighAccuracy: false, maximumAge: 30000, timeout: 20000});
     }
   }

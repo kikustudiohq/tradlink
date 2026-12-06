@@ -519,7 +519,7 @@ window.out = async function () { try { await SB.auth.signOut(); } catch (e) {} P
     const i = P.findIndex(p => p.mine); if (i > -1) P.splice(i, 1);
     await loadListings(); draw(); top_();
     const {data: {session}} = await SB.auth.getSession();
-    if (session && await loadMe()) { $("auth").innerHTML = authBtn(); await loadAll(); await loadFavs(); draw(); top_(); }
+    if (session && await loadMe()) { $("auth").innerHTML = authBtn(); await loadAll(); await loadFavs(); draw(); top_(); if (window.tlRestore) window.tlRestore(); }
   } catch (e) { console.warn("Supabase start-up:", e); showErr("start-up: " + (e.message || e)); }
 })();
 

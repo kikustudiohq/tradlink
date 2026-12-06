@@ -123,7 +123,7 @@ window.doAuth = async function (s) {
       const {data, error} = await SB.auth.signUp({email: e, password: p, options: {data: {full_name: n, role: role == "t" ? "tradesperson" : "customer"}, emailRedirectTo: location.origin + location.pathname}});
       if (error) throw error;
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) { say('An account with this email already exists. <a class="vf" onclick="openAuth(\'login\')">Log in instead</a>'); return; }
-      if (!data.session) { showCheckEmail(e); return; }
+     if (!data.session) { showCheckEmail(e, n); return; }
       AN = "pf";                                           // new people finish their profile first
     } else {
       const {error} = await SB.auth.signInWithPassword({email: e, password: p});

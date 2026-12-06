@@ -39,13 +39,45 @@ function toast(t) {
   b.textContent = t; setTimeout(() => b.remove(), 7000);
 }
 
-/* ---------- the "check your email" screen ---------- */
-function showCheckEmail(email) {
-  $("au").innerHTML = `<div class="aw" style="grid-template-columns:1fr"><div class="ac"><h2>Check your email</h2><p class="m" style="margin:8px 0 12px">Your account has been created. We sent a confirmation link to <b>${esc(email)}</b>. Open it to finish, then log in.</p><p class="m">Cannot find it? Look in your spam or junk folder.</p><div class="er" id="rs"></div><button class="btn" onclick="openAuth('login')">Go to log in</button><button class="btn o" style="margin-top:10px" onclick="resendConfirm('${esc(email)}')">Resend the email</button></div></div>`;
+/* ---------- the "enter your PIN" screen ---------- */
+function showCheckEmail(email, name) {
+  $("au").innerHTML = `<div class="aw" style="grid-template-columns:1fr"><div class="ac"><h2>Enter your code</h2>
+<p class="m" style="margin:8px 0 12px">We sent a 6-digit code to <b>${esc(email)}</b>. Type it below to verify your email.</p>
+<label class="fl">Verification code<div class="fi">${I("shield")}<input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:6px;font-size:20px"></div></label>
+<div class="er" id="rs"></div>
+<button class="btn" id="pinbtn">Verify</button>
+<button class="btn o" style="margin-top:10px" id="pinresend">Resend the code</button>
+<p class="m" style="margin-top:10px">Cannot find it? Check your spam or junk folder.</p></div></div>`;
+  const pin = $("pin"); pin.focus();
+  pin.oninput = () => { pin.value = pin.value.replace(/\D/g, "").slice(0, 6); if (pin.value.length === 6) verifyPin(email, name); };
+  pin.onkeydown = e => { if (e.key === "Enter") verifyPin(email, name); };
+  $("pinbtn").onclick = () => verifyPin(email, name);
+  $("pinresend").onclick = () => resendConfirm(email);
 }
+window.verifyPin = async function (email, name) {
+  const r = $("rs"), pin = $("pin"), btn = $("pinbtn"), say = (t, good) => { r.style.color = good ? "var(--grn)" : ""; r.textContent = t; };
+  const code = pin.value.trim();
+  if (!/^\d{6}$/.test(code)) { say("Enter the 6-digit code from your email."); return; }
+  say("Checking\u2026", true); btn.disabled = true;
+  try {
+    const {error} = await SB.auth.verifyOtp({email, token: code, type: "signup"});
+    if (error) throw error;
+    AN = "pf";
+    if (!(await loadMe())) throw new Error("We could not load your account. Please try again.");
+    await loadAll(); await loadListings(); await loadFavs(); draw(); top_();
+    $("auth").innerHTML = authBtn(); openDash(AN); $("au").hidden = true;
+    toast("Welcome to TradeLink" + (name ? ", " + name.split(" ")[0] : "") + ". Your email is verified.");
+  } catch (x) {
+    const m = String((x && x.message) || x).toLowerCase();
+    say(m.includes("expired") || m.includes("invalid") ? "That code is wrong or has expired. Check it, or tap Resend the code." : authMsg(x).t);
+  } finally { btn.disabled = false; }
+};
+let lastResend = 0;
 window.resendConfirm = async function (email) {
   const r = $("rs") || $("er");
-  try { const x = await SB.auth.resend({type: "signup", email}); if (x.error) throw x.error; if (r) { r.style.color = "var(--grn)"; r.textContent = "Sent again. Please check your inbox."; } }
+  if (Date.now() - lastResend < 30000) { if (r) { r.style.color = ""; r.textContent = "Please wait a few seconds before asking for another code."; } return; }
+  lastResend = Date.now();
+  try { const x = await SB.auth.resend({type: "signup", email}); if (x.error) throw x.error; if (r) { r.style.color = "var(--grn)"; r.textContent = "A new code was sent. Please check your inbox."; } }
   catch (e) { if (r) { r.style.color = ""; r.textContent = authMsg(e).t; } }
 };
 

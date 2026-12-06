@@ -17,7 +17,7 @@ function pwChecks(pw, email) {
     [pw.length >= PW_LEN, "At least " + PW_LEN + " characters"],
     [/[a-z]/.test(pw) && /[A-Z]/.test(pw), "Upper and lower case letters"],
     [/\d/.test(pw), "At least one number"],
-    [!COMMON_PW.includes(pw.toLowerCase()) && !(local.length >= 4 && pw.toLowerCase().includes(local)), "Not a common password or part of your email"]
+    [pw.length > 0 && !COMMON_PW.includes(pw.toLowerCase()) && !(local.length >= 4 && pw.toLowerCase().includes(local)), "Not a common password or part of your email"]
   ];
 }
 window.pwProblem = function (pw, email) { const bad = pwChecks(pw, email).find(c => !c[0]); return bad ? "Password rule: " + bad[1].toLowerCase() + "." : ""; };

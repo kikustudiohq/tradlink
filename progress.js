@@ -1,4 +1,4 @@
-/* progress.js - remembers the last screen the person was on */
+/* progress.js - remembers the last screen and reopens it after a refresh */
 (function () {
   const KEY = "tl_progress";
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
@@ -8,8 +8,11 @@
   const _od = window.openDash;
   if (typeof _od === "function") window.openDash = function (name) { write({tab: name}); return _od.apply(this, arguments); };
 
-  // put the saved screen back (called once after login is restored)
-  window.tlRestore = function () { const p = read(); if (p.tab && typeof AN !== "undefined") AN = p.tab; };
+  // reopen the saved screen (called once after the login is restored)
+  window.tlRestore = function () {
+    const p = read();
+    if (p.tab && typeof window.openDash === "function") { try { AN = p.tab; window.openDash(p.tab); } catch (e) { console.warn("restore:", e); } }
+  };
 
   // forget it on log out so the next person starts fresh
   const _out = window.out;

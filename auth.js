@@ -110,8 +110,20 @@ function enhanceAuth(signup) {
     pw.addEventListener("input", upd); em.addEventListener("input", upd); upd();
   }
 }
+/* hide the Customer / Tradesperson cards on the signup form (the choice comes after verification) */
+function hideRoleCards() {
+  const au = $("au"); if (!au) return;
+  const has = el => /Find and hire trusted/.test(el.textContent) && /Public after approval/.test(el.textContent);
+  const boxes = [...au.querySelectorAll("*")].filter(has);
+  const card = boxes.find(el => ![...el.children].some(has));      // the smallest box holding both cards
+  if (card) card.style.display = "none";
+  try { role = "c"; } catch (e) {}                                  // everyone starts as a customer for now
+}
 const _oa2 = window.openAuth;
-window.openAuth = function (m, next) { _oa2(m, next); try { enhanceAuth(m == "signup"); } catch (e) { console.warn(e); } };
+window.openAuth = function (m, next) {
+  _oa2(m, next);
+  try { if (m == "signup") hideRoleCards(); enhanceAuth(m == "signup"); } catch (e) { console.warn(e); }
+};
 
 /* ---------- sign up and log in ---------- */
 window.doAuth = async function (s) {

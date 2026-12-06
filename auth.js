@@ -140,7 +140,8 @@ window.doAuth = async function (s) {
     if (s) toast("Welcome to TradeLink, " + n.split(" ")[0] + ". Your account is ready.");
   } catch (x) {
     const m = authMsg(x);
-    say(esc(m.t) + (m.resend ? ' <a class="vf" onclick="resendConfirm(\'' + esc(e) + '\')">Resend the email</a>' : ""));
+if (m.resend) { showCheckEmail(e, ""); resendConfirm(e); return; }
+say(esc(m.t));
   } finally { if (go) go.disabled = false; }
 };
 

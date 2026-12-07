@@ -18,7 +18,7 @@
   // reopen where the person was (runs once, after the login is restored)
   window.tlRestore = function () {
     try {
-      if (saved.view && saved.view !== "dash" && typeof window.view === "function") { window.view(saved.view); return; }
+      if (typeof PF !== "undefined" && !PF.role) { try { window.openDash("pf"); } catch (e) {} return; }
       if (saved.tab && typeof window.openDash === "function") { AN = saved.tab; window.openDash(saved.tab); }
     } catch (e) { console.warn("restore:", e); }
   };

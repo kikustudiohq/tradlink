@@ -114,12 +114,13 @@ window.docDel = async function (id) {
 };
 
 /* ---- the continue rule, saving the tick, and loading it back ---- */
+const hasDoc = kinds => DOCS.some(d => kinds.includes(d.kind) && d.status !== "rejected");
 const _vals4 = window.vals;
 window.vals = function (s) {
   const m = _vals4(s); if (m) return m;
   if (s == 1) {
-    if (PF.raw !== "approved" && !hasOk(["id"])) return "Add a clear photo of your ID and wait until it is accepted.";
-    if (!(hasOk(["certificate", "licence"]) || PF.t.nocert)) return "Add your certificate and wait until it is accepted, or tick that you have no certificate.";
+    if (PF.raw !== "approved" && !hasDoc(["id"])) return "Add a clear photo of your ID.";
+    if (!(hasDoc(["certificate", "licence"]) || PF.t.nocert)) return "Add your certificate, or tick that you have no certificate.";
   }
   return "";
 };

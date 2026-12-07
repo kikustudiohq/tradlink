@@ -10,7 +10,7 @@
 const DOC_MAX_MB = 8;
 /* Needs the scan-document function deployed and an ANTHROPIC_API_KEY secret (see README).
    If the function is not deployed, files simply wait for a TradeLink admin on the Admin page. */
-const DOC_AI = true;
+const DOC_AI = false;
 let DOCS = [], DOC_KIND = "id", DOC_FALLBACK = false;
 
 async function loadDocs() {

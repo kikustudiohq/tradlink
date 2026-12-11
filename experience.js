@@ -8,7 +8,7 @@
   /* ================= which social logins are switched on =================
      Change a provider to true ONLY after you have set it up in Supabase
      (Authentication > Sign In / Providers). Until then its button stays hidden. */
-  const PROVIDERS = {google: false, facebook: false, linkedin_oidc: false};
+  const PROVIDERS = {google: true, facebook: false, linkedin_oidc: false};
 
   /* ================= styles ================= */
   const st = document.createElement("style");

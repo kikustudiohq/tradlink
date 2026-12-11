@@ -110,6 +110,13 @@ body{padding-bottom:64px}}
 .bk .av,.bk>.av{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden}
 .ftr{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:12px}.ftr .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.ftr a{margin-left:16px;cursor:pointer}body.dsh .ftr{display:none}
 #au .rl{display:none !important}
+   #au .rl{display:none !important}
+/* chat bubbles: mine = dark on the right, theirs = light on the left */
+.mb .bb{max-width:72%;padding:9px 13px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px #0003}
+.mb .bb.me{align-self:flex-end;background:#0b3a9e;color:#fff;border-radius:14px 14px 3px 14px}
+.mb .bb.them{align-self:flex-start;background:#e3e9f6;color:#10203f;border-radius:14px 14px 14px 3px}
+.mb .bb small{text-align:right;color:inherit;opacity:.65}
+</style></head><body>
 </style></head><body>
 <header><div class="wrap nav">
 <div class="brand" onclick="go('home')"><svg class="i" style="width:34px;height:34px" viewBox="0 0 24 24"><path d="M4 20 18 6M6 4l14 14M16 4l4 0 0 4M4 16v4h4"/></svg><div>TradeLink<small>Trusted Trades. Local.</small></div></div>
